@@ -77,38 +77,7 @@ Schemat `agencja` w PostgreSQL, 10 tabel:
 | `klienci` | 8 | jeden klient |
 | `dzialy` | 6 | jeden dział |
 
-```mermaid
-erDiagram
-    kanaly_rekrutacji ||--o{ kandydaci : "id_kanalu"
-    pracownicy_biura ||--o{ kandydaci : "id_rekrutera"
-    dzialy ||--o{ pracownicy_biura : "id_dzialu"
-    kandydaci ||--o| pracownicy : "id_kandydata"
-    klienci ||--o{ pracownicy : "id_klienta"
-    pracownicy ||--o{ dokumenty : "id_pracownika"
-    pracownicy ||--o{ godziny_pracy : "id_pracownika"
-    pracownicy ||--o{ zakwaterowanie : "id_pracownika"
-    mieszkania ||--o{ zakwaterowanie : "id_mieszkania"
-
-    kanaly_rekrutacji { int id_kanalu PK }
-    dzialy { int id_dzialu PK }
-    pracownicy_biura { int id_pracownika_biura PK
-                       int id_dzialu FK }
-    kandydaci { int id_kandydata PK
-                int id_kanalu FK
-                int id_rekrutera FK }
-    klienci { int id_klienta PK }
-    pracownicy { int id_pracownika PK
-                 int id_kandydata FK
-                 int id_klienta FK }
-    dokumenty { int id_dokumentu PK
-                int id_pracownika FK }
-    godziny_pracy { int id_pracownika PK
-                    date miesiac PK }
-    mieszkania { int id_mieszkania PK }
-    zakwaterowanie { int id_zakwaterowania PK
-                     int id_pracownika FK
-                     int id_mieszkania FK }
-```
+![Diagram ER](screenshots/diagram_er.png)
 
 **Problemy z danymi, które znalazłam** (zapisane w tabeli `rejestr_problemow`):
 
